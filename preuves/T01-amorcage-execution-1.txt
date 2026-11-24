@@ -1,0 +1,28 @@
+
+PLAY [Amorcer l'acces a la machine cible] **************************************
+
+TASK [Verifier que le mot de passe d'amorcage est charge] **********************
+ok: [poc-cible] => {
+    "changed": false,
+    "msg": "Mot de passe d'amorcage charge depuis l'environnement."
+}
+
+TASK [Autoriser la cle publique de la machine de deploiement] ******************
+--- before: /home/debian/.ssh/authorized_keys
++++ after: /home/debian/.ssh/authorized_keys
+@@ -0,0 +1 @@
++ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJE+dI0VgVclEubABJxiwu8fhEm0xyLKM3teVqfVW00I machine-ansible
+
+changed: [poc-cible]
+
+TASK [Desactiver les mises a jour automatiques pendant la PoC] *****************
+changed: [poc-cible] => (item=apt-daily.timer)
+changed: [poc-cible] => (item=apt-daily-upgrade.timer)
+changed: [poc-cible] => (item=unattended-upgrades.service)
+
+TASK [Attendre la liberation du verrou de dpkg] ********************************
+ok: [poc-cible]
+
+PLAY RECAP *********************************************************************
+poc-cible                  : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

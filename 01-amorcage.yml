@@ -1,0 +1,53 @@
+---
+# Amorcage : remplacer l'authentification par mot de passe par une cle SSH,
+# puis figer l'etat de la cible pour que la PoC reste reproductible.
+# Seul playbook a utiliser le mot de passe du compte de connexion (lu dans .env).
+- name: Amorcer l'acces a la machine cible
+  hosts: poc
+  gather_facts: false
+  vars:
+    ansible_password: "{{ lookup('ansible.builtin.env', 'POC_CIBLE_MDP') }}"
+
+  tasks:
+    - name: Verifier que le mot de passe d'amorcage est charge
+      ansible.builtin.assert:
+        that:
+          - ansible_password | length > 0
+        fail_msg: >-
+          Chargez le fichier .env avant de lancer ce playbook :
+          set -a; . ./.env; set +a
+        success_msg: Mot de passe d'amorcage charge depuis l'environnement.
+
+    - name: Autoriser la cle publique de la machine de deploiement
+      ansible.posix.authorized_key:
+        user: "{{ ansible_user }}"
+        key: "{{ lookup('ansible.builtin.file', '~/.ssh/id_ed25519.pub') }}"
+        state: present
+        exclusive: false
+
+    # Les mises a jour automatiques font deriver la version de la cible et
+    # prennent le verrou de dpkg. Les minuteries sont le vrai declencheur :
+    # les trois unites sont arretees ET masquees (aucun demarrage possible).
+    - name: Desactiver les mises a jour automatiques pendant la PoC
+      ansible.builtin.systemd_service:
+        name: "{{ item }}"
+        state: stopped
+        enabled: false
+        masked: true
+      loop:
+        - apt-daily.timer
+        - apt-daily-upgrade.timer
+        - unattended-upgrades.service
+      become: true
+
+    # Masquer une unite n'arrete pas un processus deja lance.
+    # On attend que le verrou de dpkg soit libre avant les playbooks suivants.
+    - name: Attendre la liberation du verrou de dpkg
+      ansible.builtin.command: fuser /var/lib/dpkg/lock-frontend
+      register: verrou_dpkg
+      changed_when: false
+      failed_when: false
+      until: verrou_dpkg.rc == 1
+      retries: 60
+      delay: 10
+      become: true

@@ -1,0 +1,5 @@
+poc-cible | UNREACHABLE! => {
+    "changed": false,
+    "msg": "Data could not be sent to remote host \"192.168.122.100\". Make sure this host can be reached over ssh: debian@192.168.122.100: Permission denied (publickey,password).\r\n",
+    "unreachable": true
+}

@@ -1,0 +1,14 @@
+
+PLAY [Amorcer l'acces a la machine cible] **************************************
+
+TASK [Verifier que le mot de passe d'amorcage est charge] **********************
+fatal: [poc-cible]: FAILED! => {
+    "assertion": "ansible_password | length > 0",
+    "changed": false,
+    "evaluated_to": false,
+    "msg": "Chargez le fichier .env avant de lancer ce playbook : set -a; . ./.env; set +a"
+}
+
+PLAY RECAP *********************************************************************
+poc-cible                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

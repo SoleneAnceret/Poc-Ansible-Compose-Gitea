@@ -1,0 +1,21 @@
+Tue Nov 24 15:07:25 UTC 2026
+ansible [core 2.14.18]
+  config file = /home/debian/poc-gitea/ansible.cfg
+  configured module search path = ['/home/debian/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /usr/lib/python3/dist-packages/ansible
+  ansible collection location = /home/debian/poc-gitea/collections:/usr/share/ansible/collections:/usr/lib/python3/dist-packages/ansible_collections
+  executable location = /usr/bin/ansible
+  python version = 3.11.2 (main, May  2 2024, 11:59:08) [GCC 12.2.0] (/usr/bin/python3)
+  jinja version = 3.1.2
+  libyaml = True
+
+# /home/debian/poc-gitea/collections/ansible_collections
+Collection       Version
+---------------- -------
+community.docker 3.13.10
+
+# /usr/lib/python3/dist-packages/ansible_collections
+Collection       Version
+---------------- -------
+community.docker 3.4.7  
+git version 2.39.5
