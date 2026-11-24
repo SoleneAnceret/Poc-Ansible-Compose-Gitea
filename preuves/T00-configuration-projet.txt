@@ -1,0 +1,26 @@
+Tue Nov 24 18:19:53 UTC 2026
+ansible [core 2.14.18]
+  config file = /home/debian/poc-gitea/ansible.cfg
+
+ANSIBLE_PIPELINING(/home/debian/poc-gitea/ansible.cfg) = True
+COLLECTIONS_PATHS(/home/debian/poc-gitea/ansible.cfg) = ['/home/debian/poc-gitea/collections', '/usr/share/ansible/collections', '/usr/lib/python3/dist-packages/ansible_collections']
+CONFIG_FILE() = /home/debian/poc-gitea/ansible.cfg
+DEFAULT_HOST_LIST(/home/debian/poc-gitea/ansible.cfg) = ['/home/debian/poc-gitea/inventory/poc.ini']
+DEFAULT_LOG_PATH(/home/debian/poc-gitea/ansible.cfg) = /home/debian/poc-gitea/journal/ansible.log
+DIFF_ALWAYS(/home/debian/poc-gitea/ansible.cfg) = True
+INTERPRETER_PYTHON(/home/debian/poc-gitea/ansible.cfg) = auto_silent
+RETRY_FILES_ENABLED(/home/debian/poc-gitea/ansible.cfg) = False
+
+@all:
+  |--@ungrouped:
+  |--@poc:
+  |  |--poc-cible
+
+{
+    "ansible_host": "192.168.122.100",
+    "ansible_user": "debian",
+    "poc_environnement": "laboratoire",
+    "poc_machine_deploiement": "192.168.122.10",
+    "poc_nom": "PoC Gitea - forge Git interne",
+    "poc_reseau_lab": "192.168.122.0/24"
+}
