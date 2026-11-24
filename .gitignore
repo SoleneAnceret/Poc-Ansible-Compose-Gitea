@@ -1,0 +1,16 @@
+# Valeurs locales et secrets : jamais dans le depot.
+.env
+.vault-pass*
+*.key
+*.pem
+id_ed25519*
+
+# Collections reconstruites depuis requirements.yml
+collections/
+
+# Sorties de travail sans valeur de preuve
+*.retry
+__pycache__/
+
+# Journal brut des executions : peut contenir des donnees sensibles
+journal/

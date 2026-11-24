@@ -1,0 +1,6 @@
+---
+# Collections attendues par le projet, version epinglee.
+# Installation : ansible-galaxy collection install -r requirements.yml
+collections:
+  - name: community.docker
+    version: "3.13.10"   # apporte docker_compose_v2 (la 3.4.7 de Debian ne pilote que docker-compose v1)

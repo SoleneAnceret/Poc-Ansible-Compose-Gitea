@@ -1,0 +1,13 @@
+---
+# Variables du groupe [poc]. Fichier versionne : AUCUN secret ici.
+
+# Compte de connexion (compte nomme, eleve ses privileges par sudo)
+ansible_user: debian
+
+# Identite de la PoC
+poc_nom: "PoC Gitea - forge Git interne"
+poc_environnement: laboratoire
+
+# Reseau : sert a ecrire le filtrage a partir de la matrice de flux
+poc_reseau_lab: 192.168.122.0/24
+poc_machine_deploiement: 192.168.122.10
