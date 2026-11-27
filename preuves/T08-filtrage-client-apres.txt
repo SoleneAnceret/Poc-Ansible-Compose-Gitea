@@ -43,3 +43,6 @@ ssh: connect to host 192.168.122.100 port 22: Connection timed out
 2 packets transmitted, 2 received, 0% packet loss, time 1028ms
 rtt min/avg/max/mdev = 0.213/0.546/0.880/0.333 ms
 
+poc-cible | CHANGED | rc=0 >>
+Nov 27 19:50:24 poc-cible kernel: nft-refuse IN=enp2s0 OUT= MAC=0c:de:2e:f5:00:00:0c:7f:c3:ae:00:00:08:00 SRC=192.168.122.11 DST=192.168.122.100 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=9233 DF PROTO=TCP SPT=36940 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 
+Nov 27 19:50:40 poc-cible kernel: nft-refuse IN=enp2s0 OUT= MAC=0c:de:2e:f5:00:00:0c:7f:c3:ae:00:00:08:00 SRC=192.168.122.11 DST=192.168.122.100 LEN=60 TOS=0x10 PREC=0x00 TTL=64 ID=17031 DF PROTO=TCP SPT=47924 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 

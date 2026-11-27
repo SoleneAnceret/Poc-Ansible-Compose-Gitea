@@ -1,0 +1,44 @@
+Fri Nov 27 19:57:14 UTC 2026
+== Fichiers de la pile : dossier 0750 root, secrets 0600 root, Compose 0644
+poc-cible | CHANGED | rc=0 >>
+total 16
+drwxr-x--- 2 root root 4096 Nov 27 19:04 .
+drwxr-xr-x 4 root root 4096 Nov 27 19:04 ..
+-rw------- 1 root root  194 Nov 27 19:04 .env
+-rw-r--r-- 1 root root 1968 Nov 27 19:04 compose.yaml
+== Utilisateurs des processus dans les conteneurs (aucun root pour Gitea)
+poc-cible | CHANGED | rc=0 >>
+SERVICE  #   UID     PID  PPID  C   STIME  TTY  TIME      CMD
+db       1   70      771  725   0   19:18  ?    00:00:00  postgres
+db       1   70      888  771   0   19:18  ?    00:00:00  postgres: io worker 2
+db       1   70      889  771   0   19:18  ?    00:00:00  postgres: io worker 0
+db       1   70      890  771   0   19:18  ?    00:00:00  postgres: io worker 1
+db       1   70      891  771   0   19:18  ?    00:00:00  postgres: checkpointer
+db       1   70      892  771   0   19:18  ?    00:00:00  postgres: background writer
+db       1   70      894  771   0   19:18  ?    00:00:00  postgres: walwriter
+db       1   70      895  771   0   19:18  ?    00:00:00  postgres: autovacuum launcher
+db       1   70      896  771   0   19:18  ?    00:00:00  postgres: logical replication launcher
+db       1   70      923  771   0   19:18  ?    00:00:01  postgres: gitea gitea 172.18.0.3(34566) idle
+db       1   70      929  771   0   19:18  ?    00:00:00  postgres: gitea gitea 172.18.0.3(34624) idle
+gitea    1   debian  779  726   0   19:18  ?    00:00:00  /usr/bin/dumb-init -- /usr/local/bin/docker-entrypoint.sh
+gitea    1   debian  871  779   0   19:18  ?    00:00:01  /usr/local/bin/gitea -c /etc/gitea/app.ini web
+== Option no-new-privileges active sur les deux conteneurs
+poc-cible | CHANGED | rc=0 >>
+/gitea-gitea-1 [no-new-privileges:true]
+/gitea-db-1 [no-new-privileges:true]
+== Ports publies : seul Gitea, seul le port 80, seule l'interface du labo
+poc-cible | CHANGED | rc=0 >>
+db -> 5432/tcp
+gitea -> 2222/tcp, 192.168.122.100:80->3000/tcp
+== Reseau de la base : interne (aucune sortie)
+poc-cible | CHANGED | rc=0 >>
+gitea_back internal=true
+gitea_front internal=false
+== Compte de connexion : nomme, sans groupe docker
+poc-cible | CHANGED | rc=0 >>
+uid=1000(debian) gid=1000(debian) groups=1000(debian),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev)
+== Tracabilite : les elevations de privileges d'Ansible sont journalisees par sudo
+poc-cible | CHANGED | rc=0 >>
+Nov 27 19:57:17 poc-cible sudo[14439]:   debian : PWD=/home/debian ; USER=root ; COMMAND=/bin/sh -c 'echo BECOME-SUCCESS-bmbsgpcpgcgbwvzwqcrzaiuooztyzqvj ; /usr/bin/python3'
+Nov 27 19:57:17 poc-cible sudo[14468]:   debian : PWD=/home/debian ; USER=root ; COMMAND=/bin/sh -c 'echo BECOME-SUCCESS-hayiracaarfqdzkusxzaqikbtiopjyvj ; /usr/bin/python3'
+Nov 27 19:57:18 poc-cible sudo[14494]:   debian : PWD=/home/debian ; USER=root ; COMMAND=/bin/sh -c 'echo BECOME-SUCCESS-ofqgzhszzymhfauwvensdxvczhqnpauj ; /usr/bin/python3'
