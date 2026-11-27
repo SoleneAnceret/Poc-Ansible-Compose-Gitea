@@ -1,0 +1,28 @@
+
+PLAY [Durcir la machine cible] *************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [poc-cible]
+
+TASK [S'assurer que la cle de deploiement est autorisee] ***********************
+ok: [poc-cible]
+
+TASK [Deposer la configuration SSH durcie] *************************************
+--- before
++++ after: /home/debian/poc-gitea/files/00-durcissement.conf
+@@ -0,0 +1,6 @@
++# Durcissement SSH de la PoC. Fichier gere par Ansible (files/00-durcissement.conf).
++# Nomme 00- pour etre lu en premier : sshd retient la premiere valeur rencontree.
++PermitRootLogin no
++PasswordAuthentication no
++KbdInteractiveAuthentication no
++PubkeyAuthentication yes
+
+changed: [poc-cible]
+
+RUNNING HANDLER [Recharger sshd] ***********************************************
+changed: [poc-cible]
+
+PLAY RECAP *********************************************************************
+poc-cible                  : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

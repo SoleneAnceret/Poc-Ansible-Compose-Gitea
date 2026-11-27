@@ -1,0 +1,15 @@
+
+PLAY [Durcir la machine cible] *************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [poc-cible]
+
+TASK [S'assurer que la cle de deploiement est autorisee] ***********************
+ok: [poc-cible]
+
+TASK [Deposer la configuration SSH durcie] *************************************
+ok: [poc-cible]
+
+PLAY RECAP *********************************************************************
+poc-cible                  : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
