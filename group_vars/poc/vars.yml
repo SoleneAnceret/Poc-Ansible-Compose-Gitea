@@ -19,3 +19,9 @@ docker_version: "5:29.10.1-1~debian.12~bookworm"
 docker_containerd_version: "2.4.2-4~debian.12~bookworm"
 docker_compose_version: "2.40.3-1~debian.12~bookworm"
 
+
+# Secrets applicatifs : valeurs CHIFFREES dans vault.yml (ansible-vault).
+# Ici, un simple renvoi : la liste des parametres reste lisible sans ouvrir le coffre.
+gitea_db_password: "{{ vault_gitea_db_password }}"
+gitea_admin_password: "{{ vault_gitea_admin_password }}"
+
