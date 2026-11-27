@@ -1,0 +1,11 @@
+Fri Nov 27 17:09:12 UTC 2026
+== Versions lues dans les images
+poc-cible | CHANGED | rc=0 >>
+gitea version 1.27.3 built with go1.26.7-X:jsonv2 : bindata, timetzdata, 
+poc-cible | CHANGED | rc=0 >>
+postgres (PostgreSQL) 18.7
+== Digests (empreintes immuables)
+poc-cible | CHANGED | rc=0 >>
+gitea/gitea@sha256:1c17ecaead42eb3b5391553d8708103a4beb0e86edf5b9ebc1eb269c318845f2
+poc-cible | CHANGED | rc=0 >>
+postgres@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71

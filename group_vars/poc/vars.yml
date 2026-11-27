@@ -34,3 +34,8 @@ gitea_db_nom: gitea
 gitea_db_utilisateur: gitea
 gitea_admin_utilisateur: poc-admin   # "admin" est un nom reserve par Gitea
 gitea_admin_email: poc-admin@poc.lab
+
+
+# Images de la pile : tags precis (verifies le 27/11/2026, digests dans preuves/T04-images.txt)
+gitea_image: "gitea/gitea:1.27.3-rootless"
+gitea_db_image: "postgres:18.7-alpine"
