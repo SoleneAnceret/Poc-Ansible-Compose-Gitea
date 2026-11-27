@@ -1,0 +1,82 @@
+---
+# Deploiement de la pile Gitea + PostgreSQL.
+# Ansible prepare le repertoire et les fichiers, Compose decrit et lance l'application.
+- name: Deployer la pile Gitea sur la cible
+  hosts: poc
+  become: true
+
+  tasks:
+    - name: Verifier que les secrets du coffre sont lisibles
+      ansible.builtin.assert:
+        that:
+          - gitea_db_password | length >= 16
+          - gitea_admin_password | length >= 16
+        fail_msg: >-
+          Coffre illisible : chargez .env (ANSIBLE_VAULT_PASSWORD_FILE)
+          avec set -a; . ./.env; set +a
+        quiet: true
+
+    - name: Creer le repertoire de la pile (root seulement)
+      ansible.builtin.file:
+        path: "{{ gitea_repertoire }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0750"
+
+    # no_log : sans lui, [diff] always afficherait le secret dans la sortie.
+    - name: Deposer les secrets de la pile
+      ansible.builtin.template:
+        src: templates/gitea.env.j2
+        dest: "{{ gitea_repertoire }}/.env"
+        owner: root
+        group: root
+        mode: "0600"
+      no_log: true
+
+    # validate : le fichier est controle par Compose AVANT de remplacer l'ancien.
+    - name: Deposer le fichier Compose
+      ansible.builtin.template:
+        src: templates/compose.yaml.j2
+        dest: "{{ gitea_repertoire }}/compose.yaml"
+        owner: root
+        group: root
+        mode: "0644"
+        validate: "docker compose --project-directory {{ gitea_repertoire }} -f %s config --quiet"
+
+    - name: Demarrer la pile et attendre qu'elle soit saine
+      community.docker.docker_compose_v2:
+        project_src: "{{ gitea_repertoire }}"
+        state: present
+        wait: true
+        wait_timeout: 180
+
+    - name: Verifier que Gitea repond sur son API de sante
+      ansible.builtin.uri:
+        url: "http://{{ gitea_adresse_publication }}:{{ gitea_port_publie }}/api/healthz"
+        status_code: 200
+      register: sante
+      until: sante.status == 200
+      retries: 30
+      delay: 5
+      changed_when: false
+
+    # Gitea n'a pas de module Ansible : command est opaque, on le rend idempotent.
+    - name: Lister les comptes administrateurs existants
+      ansible.builtin.command: >-
+        docker compose --project-directory {{ gitea_repertoire }}
+        exec -T gitea gitea admin user list --admin
+      register: admins
+      changed_when: false
+
+    - name: Creer le compte administrateur s'il n'existe pas
+      ansible.builtin.command: >-
+        docker compose --project-directory {{ gitea_repertoire }}
+        exec -T gitea gitea admin user create --admin
+        --username {{ gitea_admin_utilisateur }}
+        --password {{ gitea_admin_password }}
+        --email {{ gitea_admin_email }}
+        --must-change-password=false
+      when: gitea_admin_utilisateur not in admins.stdout
+      no_log: true
+

@@ -1,0 +1,33 @@
+
+PLAY [Deployer la pile Gitea sur la cible] *************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [poc-cible]
+
+TASK [Verifier que les secrets du coffre sont lisibles] ************************
+ok: [poc-cible]
+
+TASK [Creer le repertoire de la pile (root seulement)] *************************
+ok: [poc-cible]
+
+TASK [Deposer les secrets de la pile] ******************************************
+ok: [poc-cible]
+
+TASK [Deposer le fichier Compose] **********************************************
+ok: [poc-cible]
+
+TASK [Demarrer la pile et attendre qu'elle soit saine] *************************
+ok: [poc-cible]
+
+TASK [Verifier que Gitea repond sur son API de sante] **************************
+ok: [poc-cible]
+
+TASK [Lister les comptes administrateurs existants] ****************************
+ok: [poc-cible]
+
+TASK [Creer le compte administrateur s'il n'existe pas] ************************
+skipping: [poc-cible]
+
+PLAY RECAP *********************************************************************
+poc-cible                  : ok=8    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
