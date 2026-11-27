@@ -1,0 +1,62 @@
+---
+# Installation du moteur Docker et du plugin Compose depuis le depot officiel.
+# Versions epinglees dans group_vars/poc/vars.yml (reproductibilite).
+# Le compte de connexion n'est PAS ajoute au groupe docker (equivalent root).
+- name: Installer le moteur Docker sur la cible
+  hosts: poc
+  become: true
+
+  tasks:
+    - name: Installer les certificats racine (acces HTTPS au depot)
+      ansible.builtin.apt:
+        name: ca-certificates
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+      tags: depot
+
+    - name: Creer le repertoire des cles APT
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+      tags: depot
+
+    # get_url ne retelecharge pas un fichier deja present : tache idempotente.
+    - name: Telecharger la cle de signature du depot Docker
+      ansible.builtin.get_url:
+        url: https://download.docker.com/linux/debian/gpg
+        dest: /etc/apt/keyrings/docker.asc
+        owner: root
+        group: root
+        mode: "0644"
+      tags: depot
+
+    # signed-by : cette cle n'est acceptee QUE pour ce depot.
+    - name: Declarer le depot officiel Docker
+      ansible.builtin.apt_repository:
+        repo: >-
+          deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc]
+          https://download.docker.com/linux/debian
+          {{ ansible_facts['distribution_release'] }} stable
+        filename: docker
+        state: present
+      tags: depot
+
+    - name: Installer Docker Engine et le plugin Compose (versions epinglees)
+      ansible.builtin.apt:
+        name:
+          - "docker-ce={{ docker_version }}"
+          - "docker-ce-cli={{ docker_version }}"
+          - "containerd.io={{ docker_containerd_version }}"
+          - "docker-compose-plugin={{ docker_compose_version }}"
+        state: present
+        cache_valid_time: 3600
+
+    - name: Demarrer Docker et l'activer au demarrage
+      ansible.builtin.systemd_service:
+        name: docker
+        state: started
+        enabled: true

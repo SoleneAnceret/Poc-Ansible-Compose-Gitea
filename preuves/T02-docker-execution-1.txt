@@ -1,0 +1,45 @@
+
+PLAY [Installer le moteur Docker sur la cible] *********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [poc-cible]
+
+TASK [Installer les certificats racine (acces HTTPS au depot)] *****************
+ok: [poc-cible]
+
+TASK [Creer le repertoire des cles APT] ****************************************
+ok: [poc-cible]
+
+TASK [Telecharger la cle de signature du depot Docker] *************************
+ok: [poc-cible]
+
+TASK [Declarer le depot officiel Docker] ***************************************
+ok: [poc-cible]
+
+TASK [Installer Docker Engine et le plugin Compose (versions epinglees)] *******
+The following additional packages will be installed:
+  dbus-user-session docker-buildx-plugin docker-ce-rootless-extras git git-man
+  liberror-perl libgdbm-compat4 libjansson4 libnftables1 libperl5.36 nftables
+  patch perl perl-base perl-modules-5.36 pigz
+Suggested packages:
+  cgroupfs-mount | cgroup-lite docker-model-plugin git-daemon-run
+  | git-daemon-sysvinit git-doc git-email git-gui gitk gitweb git-cvs
+  git-mediawiki git-svn firewalld ed diffutils-doc perl-doc
+  libterm-readline-gnu-perl | libterm-readline-perl-perl make
+  libtap-harness-archive-perl
+The following NEW packages will be installed:
+  containerd.io dbus-user-session docker-buildx-plugin docker-ce docker-ce-cli
+  docker-ce-rootless-extras docker-compose-plugin git git-man liberror-perl
+  libgdbm-compat4 libjansson4 libnftables1 libperl5.36 nftables patch perl
+  perl-modules-5.36 pigz
+The following packages will be upgraded:
+  perl-base
+1 upgraded, 19 newly installed, 0 to remove and 124 not upgraded.
+changed: [poc-cible]
+
+TASK [Demarrer Docker et l'activer au demarrage] *******************************
+ok: [poc-cible]
+
+PLAY RECAP *********************************************************************
+poc-cible                  : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

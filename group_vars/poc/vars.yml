@@ -11,3 +11,11 @@ poc_environnement: laboratoire
 # Reseau : sert a ecrire le filtrage a partir de la matrice de flux
 poc_reseau_lab: 192.168.122.0/24
 poc_machine_deploiement: 192.168.122.10
+
+
+# Docker : versions epinglees (relevees avec apt-cache madison le 27/11/2026)
+# Compose reste en 2.x : compatibilite avec community.docker 3.13.10 (requirements.yml)
+docker_version: "5:29.10.1-1~debian.12~bookworm"
+docker_containerd_version: "2.4.2-4~debian.12~bookworm"
+docker_compose_version: "2.40.3-1~debian.12~bookworm"
+
