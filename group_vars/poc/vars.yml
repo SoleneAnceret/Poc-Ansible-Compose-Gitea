@@ -25,3 +25,12 @@ docker_compose_version: "2.40.3-1~debian.12~bookworm"
 gitea_db_password: "{{ vault_gitea_db_password }}"
 gitea_admin_password: "{{ vault_gitea_admin_password }}"
 
+
+# Pile Gitea (Compose). Parametres non secrets.
+gitea_repertoire: /opt/gitea
+gitea_port_publie: 80             # port expose aux collaborateurs (matrice F2)
+gitea_adresse_publication: 192.168.122.100   # interface du labo uniquement
+gitea_db_nom: gitea
+gitea_db_utilisateur: gitea
+gitea_admin_utilisateur: poc-admin   # "admin" est un nom reserve par Gitea
+gitea_admin_email: poc-admin@poc.lab
