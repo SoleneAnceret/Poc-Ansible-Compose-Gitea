@@ -1,0 +1,70 @@
+# Fichier genere par Ansible (templates/compose.yaml.j2).
+# Toute modification manuelle sera ecrasee au prochain deploiement.
+# Aucun secret ici : ${GITEA_DB_PASSWORD} est lu dans le .env voisin (0600 root).
+name: gitea
+
+services:
+  db:
+    image: "{{ gitea_db_image }}"
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: "{{ gitea_db_nom }}"
+      POSTGRES_USER: "{{ gitea_db_utilisateur }}"
+      POSTGRES_PASSWORD: ${GITEA_DB_PASSWORD}
+    volumes:
+      # PostgreSQL 18+ : le volume se monte sur /var/lib/postgresql (et non .../data)
+      - db-data:/var/lib/postgresql
+    networks:
+      - back
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U {{ gitea_db_utilisateur }} -d {{ gitea_db_nom }}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+
+  gitea:
+    image: "{{ gitea_image }}"
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      GITEA__database__DB_TYPE: postgres
+      GITEA__database__HOST: db:5432
+      GITEA__database__NAME: "{{ gitea_db_nom }}"
+      GITEA__database__USER: "{{ gitea_db_utilisateur }}"
+      GITEA__database__PASSWD: ${GITEA_DB_PASSWORD}
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__server__DISABLE_SSH: "true"
+      GITEA__server__ROOT_URL: "http://{{ gitea_adresse_publication }}/"
+      GITEA__service__DISABLE_REGISTRATION: "true"
+    ports:
+      # Seul port publie de la pile, et uniquement sur l'interface du labo (F2)
+      - "{{ gitea_adresse_publication }}:{{ gitea_port_publie }}:3000"
+    volumes:
+      - gitea-data:/var/lib/gitea
+      - gitea-config:/etc/gitea
+    networks:
+      - front
+      - back
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/api/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  front: {}
+  back:
+    # Reseau sans aucune sortie : la base n'est joignable que par Gitea (F5, F6)
+    internal: true
+
+volumes:
+  db-data: {}
+  gitea-data: {}
+  gitea-config: {}
