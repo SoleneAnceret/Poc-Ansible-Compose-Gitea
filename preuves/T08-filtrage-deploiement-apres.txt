@@ -1,0 +1,24 @@
+Fri Nov 27 19:54:55 UTC 2026
+== Depuis machine-ansible (192.168.122.10), APRES pare-feu
+Starting Nmap 7.93 ( https://nmap.org ) at 2026-11-27 19:54 UTC
+Nmap scan report for 192.168.122.100
+Host is up (0.0015s latency).
+
+PORT     STATE    SERVICE
+22/tcp   open     ssh
+80/tcp   open     http
+3000/tcp filtered ppp
+5432/tcp filtered postgresql
+
+Nmap done: 1 IP address (1 host up) scanned in 14.22 seconds
+== SSH (doit fonctionner, F1)
+poc-cible
+== HTTP (F3)
+200
+== Journal du pare-feu sur la cible : paquets refuses
+poc-cible | CHANGED | rc=0 >>
+Nov 27 19:54:56 poc-cible kernel: nft-refuse IN=enp2s0 OUT= MAC=0c:de:2e:f5:00:00:52:54:00:65:7d:8f:08:00 SRC=192.168.122.1 DST=192.168.122.100 LEN=60 TOS=0x00 PREC=0x00 TTL=1 ID=24160 DF PROTO=TCP SPT=49868 DPT=5355 WINDOW=64240 RES=0x00 SYN URGP=0 
+Nov 27 19:55:03 poc-cible kernel: nft-refuse IN=enp2s0 OUT= MAC=0c:de:2e:f5:00:00:52:54:00:65:7d:8f:08:00 SRC=192.168.122.1 DST=192.168.122.100 LEN=64 TOS=0x00 PREC=0x00 TTL=1 ID=14263 DF PROTO=TCP SPT=49878 DPT=5355 WINDOW=64240 RES=0x00 SYN URGP=0 
+Nov 27 19:55:04 poc-cible kernel: nft-refuse IN=enp2s0 OUT= MAC=0c:de:2e:f5:00:00:52:54:00:65:7d:8f:08:00 SRC=192.168.122.1 DST=192.168.122.100 LEN=60 TOS=0x00 PREC=0x00 TTL=1 ID=14264 DF PROTO=TCP SPT=49878 DPT=5355 WINDOW=64240 RES=0x00 SYN URGP=0 
+Nov 27 19:55:08 poc-cible kernel: nft-refuse IN=enp2s0 OUT= MAC=0c:de:2e:f5:00:00:0c:c3:a1:05:00:00:08:00 SRC=192.168.122.10 DST=192.168.122.100 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=8521 DF PROTO=TCP SPT=55004 DPT=5432 WINDOW=64240 RES=0x00 SYN URGP=0 
+Nov 27 19:55:08 poc-cible kernel: nft-refuse IN=enp2s0 OUT= MAC=0c:de:2e:f5:00:00:0c:c3:a1:05:00:00:08:00 SRC=192.168.122.10 DST=192.168.122.100 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=33342 DF PROTO=TCP SPT=53276 DPT=3000 WINDOW=64240 RES=0x00 SYN URGP=0 

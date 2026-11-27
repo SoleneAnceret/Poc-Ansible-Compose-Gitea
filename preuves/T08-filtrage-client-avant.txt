@@ -1,0 +1,15 @@
+27/11/2026 - depuis poste-client (192.168.122.11), AVANT 04-durcissement (pare-feu)
+
+
+debian@poste-client:~$ nmap -Pn -p 22,80,3000,5432 192.168.122.100
+Starting Nmap 7.93 ( https://nmap.org ) at 2026-11-27 19:45 UTC
+Nmap scan report for 192.168.122.100
+Host is up (0.0018s latency).
+
+PORT     STATE  SERVICE
+22/tcp   open   ssh
+80/tcp   open   http
+3000/tcp closed ppp
+5432/tcp closed postgresql
+
+Nmap done: 1 IP address (1 host up) scanned in 13.02 seconds

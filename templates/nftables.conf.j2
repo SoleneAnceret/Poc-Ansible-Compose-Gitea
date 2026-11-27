@@ -1,0 +1,34 @@
+#!/usr/sbin/nft -f
+# Fichier genere par Ansible (templates/nftables.conf.j2).
+# PAS de "flush ruleset" : il effacerait les regles creees par Docker.
+# On ne remplace que NOTRE table : creation si absente, suppression, recreation.
+table inet filtre
+delete table inet filtre
+
+table inet filtre {
+    chain entree {
+        type filter hook input priority filter; policy drop;
+
+        # Retour des connexions ouvertes par la machine (apt, docker pull...)
+        ct state established,related accept
+        ct state invalid drop
+
+        # Boucle locale
+        iif lo accept
+
+        # IPv6 : decouverte de voisins indispensable au fonctionnement du lien
+        icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-advert } accept
+
+        # F8 : diagnostic ICMP depuis le reseau du labo
+        ip saddr {{ poc_reseau_lab }} icmp type echo-request accept
+
+        # F1 : administration SSH depuis la seule machine de deploiement
+        ip saddr {{ poc_machine_deploiement }} tcp dport 22 accept
+
+        # F2 (HTTP) : port PUBLIE par Docker, traduit en entree (DNAT) puis route
+        # vers le conteneur : il emprunte la chaine forward, pas cette chaine input.
+
+        # F10 : tout le reste est rejete par la politique ; journalisation limitee
+        limit rate 5/minute log prefix "nft-refuse " level info
+    }
+}

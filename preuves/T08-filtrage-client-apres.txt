@@ -1,0 +1,45 @@
+27/11/2026 - Depuis poste-client APRES 04-durcissement (pare-feu)
+
+debian@poste-client:~$ nmap -Pn -p 22,80,3000,5432 192.168.122.100
+Starting Nmap 7.93 ( https://nmap.org ) at 2026-11-27 19:50 UTC
+Nmap scan report for 192.168.122.100
+Host is up (0.0049s latency).
+
+PORT     STATE    SERVICE
+22/tcp   filtered ssh
+80/tcp   open     http
+3000/tcp filtered ppp
+5432/tcp filtered postgresql
+
+Nmap done: 1 IP address (1 host up) scanned in 14.22 seconds
+debian@poste-client:~$ ssh -o ConnectTimeout=5 -o BatchMode=yes debian@192.168.122.100
+curl -sS -o /dev/null -w "%{http_code}\n" http://192.168.122.100/
+curl -sS http://192.168.122.100/api/healthz
+ping -c 2 192.168.122.100
+ssh: connect to host 192.168.122.100 port 22: Connection timed out
+200
+{
+  "status": "pass",
+  "description": "Gitea: Git with a cup of tea",
+  "checks": {
+    "database:ping": [
+      {
+        "status": "pass",
+        "time": "2026-11-27T19:50:45Z"
+      }
+    ],
+    "cache:ping": [
+      {
+        "status": "pass",
+        "time": "2026-11-27T19:50:45Z"
+      }
+    ]
+  }
+}PING 192.168.122.100 (192.168.122.100) 56(84) bytes of data.
+64 bytes from 192.168.122.100: icmp_seq=1 ttl=64 time=0.213 ms
+64 bytes from 192.168.122.100: icmp_seq=2 ttl=64 time=0.880 ms
+
+--- 192.168.122.100 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1028ms
+rtt min/avg/max/mdev = 0.213/0.546/0.880/0.333 ms
+

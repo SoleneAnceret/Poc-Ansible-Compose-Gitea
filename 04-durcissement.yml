@@ -25,8 +25,39 @@
         validate: /usr/sbin/sshd -t -f %s
       notify: Recharger sshd
 
+    # nftables est deja installe (dependance de Docker) : on l'affirme quand meme,
+    # pour que le playbook ne depende pas d'un effet de bord d'un autre playbook.
+    - name: Installer nftables
+      ansible.builtin.apt:
+        name: nftables
+        state: present
+        cache_valid_time: 3600
+
+    - name: Deposer le jeu de regles de filtrage
+      ansible.builtin.template:
+        src: templates/nftables.conf.j2
+        dest: /etc/nftables.conf
+        owner: root
+        group: root
+        mode: "0600"
+        validate: /usr/sbin/nft -c -f %s
+      notify: Recharger nftables
+
+    - name: Activer le filtrage au demarrage
+      ansible.builtin.systemd_service:
+        name: nftables
+        state: started
+        enabled: true
+
   handlers:
     - name: Recharger sshd
       ansible.builtin.systemd_service:
         name: ssh
         state: reloaded
+    # reloaded et JAMAIS restarted : l'arret de nftables vide toutes les regles,
+    # y compris celles de Docker.
+    - name: Recharger nftables
+      ansible.builtin.systemd_service:
+        name: nftables
+        state: reloaded
+
