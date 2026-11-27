@@ -1,0 +1,72 @@
+Fri Nov 27 19:09:29 UTC 2026
+== AVANT : depot present dans le volume gitea-data
+poc-cible | CHANGED | rc=0 >>
+test-persistance.git
+== AVANT : conteneurs et volumes
+poc-cible | CHANGED | rc=0 >>
+NAME            IMAGE                         COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+gitea-db-1      postgres:18.7-alpine          "docker-entrypoint.s…"   db        5 minutes ago   Up 5 minutes (healthy)   5432/tcp
+gitea-gitea-1   gitea/gitea:1.27.3-rootless   "/usr/bin/dumb-init …"   gitea     5 minutes ago   Up 4 minutes (healthy)   2222/tcp, 192.168.122.100:80->3000/tcp
+poc-cible | CHANGED | rc=0 >>
+DRIVER    VOLUME NAME
+local     gitea_db-data
+local     gitea_gitea-config
+local     gitea_gitea-data
+== DESTRUCTION : docker compose down (sans --volumes)
+poc-cible | CHANGED | rc=0 >>
+ Container gitea-gitea-1  Stopping
+ Container gitea-gitea-1  Stopped
+ Container gitea-gitea-1  Removing
+ Container gitea-gitea-1  Removed
+ Container gitea-db-1  Stopping
+ Container gitea-db-1  Stopped
+ Container gitea-db-1  Removing
+ Container gitea-db-1  Removed
+ Network gitea_front  Removing
+ Network gitea_back  Removing
+ Network gitea_front  Removed
+ Network gitea_back  Removed
+poc-cible | CHANGED | rc=0 >>
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+poc-cible | CHANGED | rc=0 >>
+DRIVER    VOLUME NAME
+local     gitea_db-data
+local     gitea_gitea-config
+local     gitea_gitea-data
+== RECONSTRUCTION : 03-gitea.yml
+
+PLAY [Deployer la pile Gitea sur la cible] *************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [poc-cible]
+
+TASK [Verifier que les secrets du coffre sont lisibles] ************************
+ok: [poc-cible]
+
+TASK [Creer le repertoire de la pile (root seulement)] *************************
+ok: [poc-cible]
+
+TASK [Deposer les secrets de la pile] ******************************************
+ok: [poc-cible]
+
+TASK [Deposer le fichier Compose] **********************************************
+ok: [poc-cible]
+
+TASK [Demarrer la pile et attendre qu'elle soit saine] *************************
+changed: [poc-cible]
+
+TASK [Verifier que Gitea repond sur son API de sante] **************************
+ok: [poc-cible]
+
+TASK [Lister les comptes administrateurs existants] ****************************
+ok: [poc-cible]
+
+TASK [Creer le compte administrateur s'il n'existe pas] ************************
+skipping: [poc-cible]
+
+PLAY RECAP *********************************************************************
+poc-cible                  : ok=8    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+== APRES : depot toujours present
+poc-cible | CHANGED | rc=0 >>
+test-persistance.git
