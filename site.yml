@@ -1,0 +1,8 @@
+---
+# Deploiement complet de la PoC, dans l'ordre d'execution.
+# Prerequis : .env charge (set -a; . ./.env; set +a), l'amorcage verifie POC_CIBLE_MDP.
+# Les playbooks restent utilisables separement.
+- import_playbook: 01-amorcage.yml
+- import_playbook: 02-docker.yml
+- import_playbook: 03-gitea.yml
+- import_playbook: 04-durcissement.yml

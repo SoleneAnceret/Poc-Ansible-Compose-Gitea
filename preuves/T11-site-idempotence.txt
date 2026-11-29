@@ -1,0 +1,95 @@
+
+PLAY [Amorcer l'acces a la machine cible] **************************************
+
+TASK [Verifier que le mot de passe d'amorcage est charge] **********************
+ok: [poc-cible] => {
+    "changed": false,
+    "msg": "Mot de passe d'amorcage charge depuis l'environnement."
+}
+
+TASK [Autoriser la cle publique de la machine de deploiement] ******************
+ok: [poc-cible]
+
+TASK [Desactiver les mises a jour automatiques pendant la PoC] *****************
+ok: [poc-cible] => (item=apt-daily.timer)
+ok: [poc-cible] => (item=apt-daily-upgrade.timer)
+ok: [poc-cible] => (item=unattended-upgrades.service)
+
+TASK [Attendre la liberation du verrou de dpkg] ********************************
+ok: [poc-cible]
+
+PLAY [Installer le moteur Docker sur la cible] *********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [poc-cible]
+
+TASK [Installer les certificats racine (acces HTTPS au depot)] *****************
+ok: [poc-cible]
+
+TASK [Creer le repertoire des cles APT] ****************************************
+ok: [poc-cible]
+
+TASK [Telecharger la cle de signature du depot Docker] *************************
+ok: [poc-cible]
+
+TASK [Declarer le depot officiel Docker] ***************************************
+ok: [poc-cible]
+
+TASK [Installer Docker Engine et le plugin Compose (versions epinglees)] *******
+ok: [poc-cible]
+
+TASK [Demarrer Docker et l'activer au demarrage] *******************************
+ok: [poc-cible]
+
+PLAY [Deployer la pile Gitea sur la cible] *************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [poc-cible]
+
+TASK [Verifier que les secrets du coffre sont lisibles] ************************
+ok: [poc-cible]
+
+TASK [Creer le repertoire de la pile (root seulement)] *************************
+ok: [poc-cible]
+
+TASK [Deposer les secrets de la pile] ******************************************
+ok: [poc-cible]
+
+TASK [Deposer le fichier Compose] **********************************************
+ok: [poc-cible]
+
+TASK [Demarrer la pile et attendre qu'elle soit saine] *************************
+ok: [poc-cible]
+
+TASK [Verifier que Gitea repond sur son API de sante] **************************
+ok: [poc-cible]
+
+TASK [Lister les comptes administrateurs existants] ****************************
+ok: [poc-cible]
+
+TASK [Creer le compte administrateur s'il n'existe pas] ************************
+skipping: [poc-cible]
+
+PLAY [Durcir la machine cible] *************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [poc-cible]
+
+TASK [S'assurer que la cle de deploiement est autorisee] ***********************
+ok: [poc-cible]
+
+TASK [Deposer la configuration SSH durcie] *************************************
+ok: [poc-cible]
+
+TASK [Installer nftables] ******************************************************
+ok: [poc-cible]
+
+TASK [Deposer le jeu de regles de filtrage] ************************************
+ok: [poc-cible]
+
+TASK [Activer le filtrage au demarrage] ****************************************
+ok: [poc-cible]
+
+PLAY RECAP *********************************************************************
+poc-cible                  : ok=25   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
