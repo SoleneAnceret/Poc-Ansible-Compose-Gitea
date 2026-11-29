@@ -1,0 +1,39 @@
+Depuis poste-client, le 29/11/2026, pour comparer l'état obtenu après reconstruction de la cible  :
+
+debian@poste-client:~$ nmap -Pn -p 22,80,3000,5432 192.168.122.100
+ssh -o ConnectTimeout=5 debian@192.168.122.100
+curl -s http://192.168.122.100/api/healthz
+Starting Nmap 7.93 ( https://nmap.org ) at 2026-11-29 16:42 UTC
+Nmap scan report for 192.168.122.100
+Host is up (0.0097s latency).
+
+PORT     STATE    SERVICE
+22/tcp   filtered ssh
+80/tcp   open     http
+3000/tcp filtered ppp
+5432/tcp filtered postgresql
+
+Nmap done: 1 IP address (1 host up) scanned in 14.23 seconds
+ssh: connect to host 192.168.122.100 port 22: Connection timed out
+{
+  "status": "pass",
+  "description": "Gitea: Git with a cup of tea",
+  "checks": {
+    "database:ping": [
+      {
+        "status": "pass",
+        "time": "2026-11-29T16:43:07Z"
+      }
+    ],
+    "cache:ping": [
+      {
+        "status": "pass",
+        "time": "2026-11-29T16:43:07Z"
+      }
+    ]
+  }
+}
+poc-cible | CHANGED | rc=0 >>
+Nov 29 16:43:01 poc-cible kernel: nft-refuse IN=enp2s0 OUT= MAC=0c:5e:d2:12:00:00:0c:7f:c3:ae:00:00:08:00 SRC=192.168.122.11 DST=192.168.122.100 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=4356 DF PROTO=TCP SPT=59906 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 
+poc-cible | CHANGED | rc=0 >>
+Nov 29 16:43:01 poc-cible kernel: nft-refuse IN=enp2s0 OUT= MAC=0c:5e:d2:12:00:00:0c:7f:c3:ae:00:00:08:00 SRC=192.168.122.11 DST=192.168.122.100 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=4356 DF PROTO=TCP SPT=59906 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0 

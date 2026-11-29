@@ -1,0 +1,58 @@
+Sun Nov 29 16:41:50 UTC 2026
+== C3 service
+{
+  "status": "pass",
+  "description": "Gitea: Git with a cup of tea",
+  "checks": {
+    "database:ping": [
+      {
+        "status": "pass",
+        "time": "2026-11-29T16:41:50Z"
+      }
+    ],
+    "cache:ping": [
+      {
+        "status": "pass",
+        "time": "2026-11-29T16:41:50Z"
+      }
+    ]
+  }
+}== C7 ports vus depuis la .10
+Starting Nmap 7.93 ( https://nmap.org ) at 2026-11-29 16:41 UTC
+Nmap scan report for 192.168.122.100
+Host is up (0.0033s latency).
+
+PORT     STATE    SERVICE
+22/tcp   open     ssh
+80/tcp   open     http
+3000/tcp filtered ppp
+5432/tcp filtered postgresql
+
+Nmap done: 1 IP address (1 host up) scanned in 14.22 seconds
+== C6 SSH depuis la .10 et configuration effective
+poc-cible
+debian@192.168.122.100: Permission denied (publickey).
+poc-cible | CHANGED | rc=0 >>
+permitrootlogin no
+passwordauthentication no
+== Tables Docker preservees
+poc-cible | CHANGED | rc=0 >>
+table ip nat
+table ip filter
+table ip6 nat
+table ip6 filter
+table ip raw
+table inet filtre
+== C8 droits, conteneurs, compte
+poc-cible | CHANGED | rc=0 >>
+total 16
+drwxr-x--- 2 root root 4096 Nov 29 16:37 .
+drwxr-xr-x 4 root root 4096 Nov 29 16:37 ..
+-rw------- 1 root root  194 Nov 29 16:37 .env
+-rw-r--r-- 1 root root 1968 Nov 29 16:37 compose.yaml
+poc-cible | CHANGED | rc=0 >>
+NAME            IMAGE                         COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+gitea-db-1      postgres:18.7-alpine          "docker-entrypoint.s…"   db        4 minutes ago   Up 4 minutes (healthy)   5432/tcp
+gitea-gitea-1   gitea/gitea:1.27.3-rootless   "/usr/bin/dumb-init …"   gitea     4 minutes ago   Up 4 minutes (healthy)   2222/tcp, 192.168.122.100:80->3000/tcp
+poc-cible | CHANGED | rc=0 >>
+uid=1000(debian) gid=1000(debian) groups=1000(debian),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev)

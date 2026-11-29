@@ -1,0 +1,5 @@
+poc-cible | UNREACHABLE! => {
+    "changed": false,
+    "msg": "Data could not be sent to remote host \"192.168.122.100\". Make sure this host can be reached over ssh: @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\r\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\r\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\r\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\r\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\r\nIt is also possible that a host key has just been changed.\r\nThe fingerprint for the ED25519 key sent by the remote host is\nSHA256:y0/j1iZxXhcqOYTiv4NizJ9nWMEywQf3HFxxkODxnjc.\r\nPlease contact your system administrator.\r\nAdd correct host key in /home/debian/.ssh/known_hosts to get rid of this message.\r\nOffending ECDSA key in /home/debian/.ssh/known_hosts:3\r\n  remove with:\r\n  ssh-keygen -f \"/home/debian/.ssh/known_hosts\" -R \"192.168.122.100\"\r\nHost key for 192.168.122.100 has changed and you have requested strict checking.\r\nHost key verification failed.\r\n",
+    "unreachable": true
+}

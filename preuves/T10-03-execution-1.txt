@@ -1,0 +1,118 @@
+
+PLAY [Deployer la pile Gitea sur la cible] *************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [poc-cible]
+
+TASK [Verifier que les secrets du coffre sont lisibles] ************************
+ok: [poc-cible]
+
+TASK [Creer le repertoire de la pile (root seulement)] *************************
+--- before
++++ after
+@@ -1,5 +1,5 @@
+ {
+-    "mode": "0755",
++    "mode": "0750",
+     "path": "/opt/gitea",
+-    "state": "absent"
++    "state": "directory"
+ }
+
+changed: [poc-cible]
+
+TASK [Deposer les secrets de la pile] ******************************************
+changed: [poc-cible]
+
+TASK [Deposer le fichier Compose] **********************************************
+--- before
++++ after: /home/debian/.ansible/tmp/ansible-local-622m48cp6po/tmppkpx2esr/compose.yaml.j2
+@@ -0,0 +1,70 @@
++# Fichier genere par Ansible (templates/compose.yaml.j2).
++# Toute modification manuelle sera ecrasee au prochain deploiement.
++# Aucun secret ici : ${GITEA_DB_PASSWORD} est lu dans le .env voisin (0600 root).
++name: gitea
++
++services:
++  db:
++    image: "postgres:18.7-alpine"
++    restart: unless-stopped
++    environment:
++      POSTGRES_DB: "gitea"
++      POSTGRES_USER: "gitea"
++      POSTGRES_PASSWORD: ${GITEA_DB_PASSWORD}
++    volumes:
++      # PostgreSQL 18+ : le volume se monte sur /var/lib/postgresql (et non .../data)
++      - db-data:/var/lib/postgresql
++    networks:
++      - back
++    healthcheck:
++      test: ["CMD-SHELL", "pg_isready -U gitea -d gitea"]
++      interval: 5s
++      timeout: 3s
++      retries: 10
++    security_opt:
++      - no-new-privileges:true
++
++  gitea:
++    image: "gitea/gitea:1.27.3-rootless"
++    restart: unless-stopped
++    depends_on:
++      db:
++        condition: service_healthy
++    environment:
++      GITEA__database__DB_TYPE: postgres
++      GITEA__database__HOST: db:5432
++      GITEA__database__NAME: "gitea"
++      GITEA__database__USER: "gitea"
++      GITEA__database__PASSWD: ${GITEA_DB_PASSWORD}
++      GITEA__security__INSTALL_LOCK: "true"
++      GITEA__server__DISABLE_SSH: "true"
++      GITEA__server__ROOT_URL: "http://192.168.122.100/"
++      GITEA__service__DISABLE_REGISTRATION: "true"
++    ports:
++      # Seul port publie de la pile, et uniquement sur l'interface du labo (F2)
++      - "192.168.122.100:80:3000"
++    volumes:
++      - gitea-data:/var/lib/gitea
++      - gitea-config:/etc/gitea
++    networks:
++      - front
++      - back
++    healthcheck:
++      test: ["CMD", "curl", "-fsS", "http://localhost:3000/api/healthz"]
++      interval: 10s
++      timeout: 5s
++      retries: 10
++      start_period: 30s
++    security_opt:
++      - no-new-privileges:true
++
++networks:
++  front: {}
++  back:
++    # Reseau sans aucune sortie : la base n'est joignable que par Gitea (F5, F6)
++    internal: true
++
++volumes:
++  db-data: {}
++  gitea-data: {}
++  gitea-config: {}
+
+changed: [poc-cible]
+
+TASK [Demarrer la pile et attendre qu'elle soit saine] *************************
+changed: [poc-cible]
+
+TASK [Verifier que Gitea repond sur son API de sante] **************************
+ok: [poc-cible]
+
+TASK [Lister les comptes administrateurs existants] ****************************
+ok: [poc-cible]
+
+TASK [Creer le compte administrateur s'il n'existe pas] ************************
+changed: [poc-cible]
+
+PLAY RECAP *********************************************************************
+poc-cible                  : ok=9    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
