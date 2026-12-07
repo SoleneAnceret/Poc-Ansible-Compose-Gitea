@@ -4,7 +4,7 @@ Preuve de concept réalisée dans le cadre du prescrit tutoré **« Outillages d
 
 > **Question testée** : une instance Gitea adossée à PostgreSQL peut-elle être déployée sur une machine Debian 12 neuve, uniquement par des playbooks Ansible et un fichier Compose, de façon idempotente, en n'exposant que le service web aux collaborateurs et l'administration SSH à la seule machine de déploiement ?
 
-Ce README permet de **reconstruire la PoC sans explication orale**. Les résultats, preuves et interprétations sont dans [`COMPTE-RENDU.md`](COMPTE-RENDU.md).
+Ce README permet de **reconstruire la PoC sans explication orale**. Les résultats, preuves et interprétations sont dans [`COMPTE-RENDU.pdf`](COMPTE-RENDU.pdf).
 
 ---
 
@@ -301,6 +301,7 @@ git clone http://192.168.122.100/poc-admin/poc-gitea.git ~/poc-gitea
 | `.env.example` | Modèle documenté des variables locales |
 | `.gitignore` | Exclut `.env`, `.vault-pass*`, clés, `collections/`, `journal/` |
 | `COMPTE-RENDU.docx` | Compte rendu de la PoC |
+| `COMPTE-RENDU.pdf` | Compte rendu de la PoC, lisible directement sur GitHub |
 
 ### 5.3 Installer la collection du projet
 
